@@ -1,3 +1,23 @@
+<?php
+
+$enabledModulesConfig = (string) env('app.enabledModules', 'all');
+
+$enabledModules = array_filter(
+    array_map('trim', explode(',', $enabledModulesConfig))
+);
+
+$showModule = static function (string $module) use ($enabledModules): bool {
+    return in_array('all', $enabledModules, true)
+        || in_array($module, $enabledModules, true);
+};
+
+$showGroup = static function (array $modules) use ($enabledModules): bool {
+    return in_array('all', $enabledModules, true)
+        || count(array_intersect($modules, $enabledModules)) > 0;
+};
+
+?>
+
 <!doctype html>
 <html lang="id">
 <head>
@@ -52,11 +72,201 @@
                     <!-- Dashboard -->
                     <li class="nav-item">
                         <a href="/"
-                           class="nav-link <?= ($activeMenu ?? '') === 'dashboard' ? 'active' : '' ?>">
+                        class="nav-link <?= ($activeMenu ?? '') === 'dashboard' ? 'active' : '' ?>">
+
                             <i class="nav-icon bi bi-speedometer2"></i>
                             <p>Dashboard</p>
+
                         </a>
                     </li>
+
+
+                    <!-- MASTER DATA -->
+                    <?php if ($showGroup([
+                        'org_units',
+                        'pillars',
+                        'scope_pillars',
+                        'indicators',
+                        'indicator_alignments',
+                        'indicator_responsibilities',
+                        'reporting_periods'
+                    ])): ?>
+
+                    <li class="nav-header">MASTER DATA</li>
+
+                    <?php endif; ?>
+
+
+                    <!-- 1. Unit Organisasi -->
+                    <?php if ($showModule('org_units')): ?>
+
+                    <li class="nav-item">
+                        <a href="<?= base_url('org-units') ?>"
+                        class="nav-link <?= ($activeMenu ?? '') === 'org_units' ? 'active' : '' ?>">
+
+                            <i class="nav-icon bi bi-diagram-3"></i>
+                            <p>Unit Organisasi</p>
+
+                        </a>
+                    </li>
+
+                    <?php endif; ?>
+
+
+                    <!-- 2. Pilar Kinerja -->
+                    <?php if ($showModule('pillars')): ?>
+
+                    <li class="nav-item">
+                        <a href="<?= base_url('pillars') ?>"
+                        class="nav-link <?= ($activeMenu ?? '') === 'pillars' ? 'active' : '' ?>">
+
+                            <i class="nav-icon bi bi-flag"></i>
+                            <p>Pilar Kinerja</p>
+
+                        </a>
+                    </li>
+
+                    <?php endif; ?>
+
+
+                    <!-- 3. Pemetaan Pilar -->
+                    <?php if ($showModule('scope_pillars')): ?>
+
+                    <li class="nav-item">
+                        <a href="<?= base_url('scope-pillars') ?>"
+                        class="nav-link <?= ($activeMenu ?? '') === 'scope_pillars' ? 'active' : '' ?>">
+
+                            <i class="nav-icon bi bi-diagram-2"></i>
+                            <p>Pemetaan Pilar</p>
+
+                        </a>
+                    </li>
+
+                    <?php endif; ?>
+
+
+                    <!-- 4. Indikator Kinerja -->
+                    <?php if ($showModule('indicators')): ?>
+
+                    <li class="nav-item">
+                        <a href="<?= base_url('indicators') ?>"
+                        class="nav-link <?= ($activeMenu ?? '') === 'indicators' ? 'active' : '' ?>">
+
+                            <i class="nav-icon bi bi-speedometer2"></i>
+                            <p>Indikator Kinerja</p>
+
+                        </a>
+                    </li>
+
+                    <?php endif; ?>
+
+
+                    <!-- 5. Pemetaan Indikator -->
+                    <?php if ($showModule('indicator_alignments')): ?>
+
+                    <li class="nav-item">
+                        <a href="<?= base_url('indicator-alignments') ?>"
+                        class="nav-link <?= ($activeMenu ?? '') === 'indicator_alignments' ? 'active' : '' ?>">
+
+                            <i class="nav-icon bi bi-diagram-3"></i>
+                            <p>Pemetaan Indikator</p>
+
+                        </a>
+                    </li>
+
+                    <?php endif; ?>
+
+
+                    <!-- 6. Penanggung Jawab Indikator -->
+                    <?php if ($showModule('indicator_responsibilities')): ?>
+
+                    <li class="nav-item">
+                        <a href="<?= base_url('indicator-responsibilities') ?>"
+                        class="nav-link <?= ($activeMenu ?? '') === 'indicator_responsibilities' ? 'active' : '' ?>">
+
+                            <i class="nav-icon bi bi-person-check"></i>
+                            <p>Penanggung Jawab Indikator</p>
+
+                        </a>
+                    </li>
+
+                    <?php endif; ?>
+
+
+                    <!-- 7. Periode Pelaporan -->
+                    <?php if ($showModule('reporting_periods')): ?>
+
+                    <li class="nav-item">
+                        <a href="<?= base_url('reporting-periods') ?>"
+                        class="nav-link <?= ($activeMenu ?? '') === 'reporting_periods' ? 'active' : '' ?>">
+
+                            <i class="nav-icon bi bi-calendar-range"></i>
+                            <p>Periode Pelaporan</p>
+
+                        </a>
+                    </li>
+
+                    <?php endif; ?>
+
+
+                    <!-- PENGELOLAAN KINERJA -->
+                    <?php if ($showGroup([
+                        'indicator_targets',
+                        'indicator_measurements',
+                        'measurement_evidence'
+                    ])): ?>
+
+                    <li class="nav-header">PENGELOLAAN KINERJA</li>
+
+                    <?php endif; ?>
+
+
+                    <!-- 8. Target Indikator -->
+                    <?php if ($showModule('indicator_targets')): ?>
+
+                    <li class="nav-item">
+                        <a href="<?= base_url('indicator-targets') ?>"
+                        class="nav-link <?= ($activeMenu ?? '') === 'indicator_targets' ? 'active' : '' ?>">
+
+                            <i class="nav-icon bi bi-bullseye"></i>
+                            <p>Target Indikator</p>
+
+                        </a>
+                    </li>
+
+                    <?php endif; ?>
+
+
+                    <!-- 9. Realisasi Indikator -->
+                    <?php if ($showModule('indicator_measurements')): ?>
+
+                    <li class="nav-item">
+                        <a href="<?= base_url('indicator-measurements') ?>"
+                        class="nav-link <?= ($activeMenu ?? '') === 'indicator_measurements' ? 'active' : '' ?>">
+
+                            <i class="nav-icon bi bi-clipboard-data"></i>
+                            <p>Realisasi Indikator</p>
+
+                        </a>
+                    </li>
+
+                    <?php endif; ?>
+
+
+                    <!-- 10. Bukti Pengukuran -->
+                    <?php if ($showModule('measurement_evidence')): ?>
+
+                    <li class="nav-item">
+                        <a href="<?= base_url('measurement-evidence') ?>"
+                        class="nav-link <?= ($activeMenu ?? '') === 'measurement_evidence' ? 'active' : '' ?>">
+
+                            <i class="nav-icon bi bi-file-earmark-check"></i>
+                            <p>Bukti Pengukuran</p>
+
+                        </a>
+                    </li>
+
+                    <?php endif; ?>
 
                     <li class="nav-header">MASTER DATA</li>
 
